@@ -18,4 +18,4 @@ The menu needs Windows Script Host with VBScript enabled. It does not install pa
 
 [Maintainer guide](docs/MAINTAINERS.md) · [Tests and validation](automation/docs/VALIDATION_RUNBOOK.md)
 
-The maintained preview software lives in `automation/`. The previous `scaffold/` and live mailer paths are retained for existing users; see the [deployment notes](deployment/README.md).
+The maintained planner lives in `automation/`. The older live Windows mailer is kept in Git history, not in current downloads. If you already operate it or need to recreate its recurring job, use the [deployment guide](deployment/README.md).
