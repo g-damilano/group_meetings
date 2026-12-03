@@ -13,9 +13,26 @@ Function Q(value)
 End Function
 
 Sub RunRoute(args)
-  Dim code
-  code = shell.Run(Q(host) & " //NoLogo " & Q(router) & " " & args, 1, True)
-  If code <> 0 Then WScript.Echo "Needs attention. See the reason above (exit " & code & ")."
+  Dim job, launchError
+  On Error Resume Next
+  Set job = shell.Exec(Q(host) & " //NoLogo " & Q(router) & " " & args)
+  launchError = Err.Description
+  On Error GoTo 0
+  If Len(launchError) > 0 Then
+    WScript.Echo "Unable to run the preview: " & launchError
+    Exit Sub
+  End If
+  job.StdIn.Close
+  Do Until job.StdOut.AtEndOfStream
+    WScript.Echo job.StdOut.ReadLine
+  Loop
+  Do Until job.StdErr.AtEndOfStream
+    WScript.Echo job.StdErr.ReadLine
+  Loop
+  Do While job.Status = 0
+    WScript.Sleep 25
+  Loop
+  If job.ExitCode <> 0 Then WScript.Echo "Needs attention. See the reason above (exit " & job.ExitCode & ")."
 End Sub
 
 Sub EnsureFolder(path)
