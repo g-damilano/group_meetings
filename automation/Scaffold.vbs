@@ -46,7 +46,7 @@ End Function
 
 Function SC_RouterIsFlag(name)
   Select Case LCase(CStr(name))
-    Case "help", "dry-run", "report-only", "strict-repo-boundary"
+    Case "help", "dry-run", "report-only", "strict-repo-boundary", "preview"
       SC_RouterIsFlag = True
     Case Else
       SC_RouterIsFlag = False
@@ -140,7 +140,7 @@ Sub SC_RouterPrintHelp()
   WScript.Echo "Usage:"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs help"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs validate"
-  WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs group-meetings --dry-run --input <rota.csv> [--date <yyyy-mm-dd>] [--directory <recipients.csv>]"
+  WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs group-meetings --dry-run --input <rota.csv> [--date <yyyy-mm-dd>] [--directory <recipients.csv>] [--preview]"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs induction --dry-run --recipients <recipients.csv> [--templates <manifest.csv>]"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs watchdog --report-only"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs release-check [--strict-repo-boundary]"
@@ -369,6 +369,7 @@ Sub SC_RouterRunGroupMeetings(options)
   If Len(Trim(CStr(SC_RouterOptionValue(options, "log", "")))) > 0 Then argsText = argsText & " /log:" & SC_RouterQuoteArg(SC_RouterOptionValue(options, "log", ""))
 
   Dim exitCode
+  If SC_RouterHasOption(options, "preview") Then argsText = argsText & " /preview"
   exitCode = SC_RouterRunScript("engine\entrypoints\run_group_meetings_dry_run.vbs", argsText, "group-meetings")
   WScript.Quit SC_RouterNormalizeChildExit(exitCode)
 End Sub

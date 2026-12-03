@@ -11,6 +11,10 @@ This project previews two kinds of research-group email: meeting reminders based
 | Understand or change behavior shared by both | [Shared Office engine](automation/engine/core/README.md) | The rules and shared code for recipients, templates, attachments and message identity. |
 | Maintain an installed scheduler or original mailer | [Existing installations](deployment/README.md) | The old layout and its migration boundary. The new checkout is not a drop-in update for a live task. |
 
+## See the result first
+
+[See the sample rota and six proposed messages](automation/examples/group-meetings-preview.md). To reproduce them, use [Start Here](automation/START-HERE.md): the portable Windows starter includes the fictional rota, recipient directory, and a double-click launcher. A second launcher prepares editable local inputs for your own rota.
+
 ## Try it on Windows
 
 You need Windows Script Host with VBScript available. You do **not** need to connect Outlook, install Python, or supply an organisation's rota to run the two examples. From the repository root, use Command Prompt or PowerShell:

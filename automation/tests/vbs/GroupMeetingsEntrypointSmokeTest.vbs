@@ -83,6 +83,15 @@ AssertTrue OutputContains(configuredRun, "dry_run=true"), "Configured entrypoint
 AssertTrue OutputContains(configuredRun, "planned_count=6"), "Configured entrypoint reports six planned messages"
 AssertTrue OutputContains(configuredRun, "composed_count=6"), "Configured entrypoint reports six composed messages"
 AssertTrue OutputContains(configuredRun, "failed_count=0"), "Configured entrypoint reports no failed messages"
+AssertTrue Not OutputContains(configuredRun, "Message preview"), "Default output keeps recipient details private"
+
+Dim previewRun
+Set previewRun = RunCommand(configuredCommand & " /preview")
+AssertTrue previewRun("exit_code") = 0, "Preview exits successfully"
+AssertTrue OutputContains(previewRun, "Message preview (nothing was sent)"), "Preview labels its offline effect"
+AssertTrue OutputContains(previewRun, "To: group@example.invalid"), "Preview shows a resolved synthetic recipient"
+AssertTrue OutputContains(previewRun, "6. Group meeting"), "Preview includes the regular meeting notice"
+
 
 Dim actionRequiredCommand
 actionRequiredCommand = "cscript.exe //NoLogo " & QuoteArg(entrypointPath) & _
