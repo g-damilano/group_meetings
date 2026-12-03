@@ -2,10 +2,12 @@
 setlocal DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
 if not exist "%SystemRoot%\System32\cscript.exe" goto missing
-"%SystemRoot%\System32\cscript.exe" //NoLogo .\Scaffold.vbs interactive
+set "ROUTE=interactive"
+if /I "%~1"=="setup" set "ROUTE=setup"
+"%SystemRoot%\System32\cscript.exe" //NoLogo .\Scaffold.vbs %ROUTE%
 set "RESULT=%ERRORLEVEL%"
 if "%RESULT%"=="0" goto done
-echo Interactive preview could not start. Windows Script Host with VBScript must already be available.
+echo Office Automation could not start. Windows Script Host with VBScript must already be available.
 goto done
 :missing
 echo Windows Script Host was not found. Read START-HERE.md for the saved example.
