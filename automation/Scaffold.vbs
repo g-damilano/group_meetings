@@ -513,6 +513,7 @@ Sub SC_RouterMain()
         SC_RouterPrintHelp
         WScript.Quit SC_ROUTER_EXIT_SUCCESS
       End If
+      If options.Count <> 0 Then SC_RouterQuitInvalid "The schedule menu accepts no action flags."
       SC_RouterRunSchedules
       WScript.Quit SC_ROUTER_EXIT_SUCCESS
     Case "validate"

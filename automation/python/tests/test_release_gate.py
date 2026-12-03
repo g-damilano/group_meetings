@@ -44,9 +44,9 @@ class ReleaseGateTests(unittest.TestCase):
         self.assertFalse(gate["real_email_sending_performed"])
         self.assertTrue(gate["scaffold_release_ready"])
         boundary = gate["repo_boundary"]
-        self.assertEqual(gate["repo_boundary_ready"], boundary["ready"])
+        self.assertEqual(gate["repo_boundary_ready"], boundary["findings_count"] == 0)
         self.assertNotIn("repo_boundary_findings_present", gate["blockers"])
-        self.assertEqual("repo_boundary_findings_present" in gate["advisories"], not boundary["ready"])
+        self.assertEqual("repo_boundary_findings_present" in gate["advisories"], bool(boundary["findings_count"]))
         self.assertEqual(gate["release_manifest"]["legacy_paths_in_files"], 0)
 
     def test_gate_payload_omits_private_finding_entries(self) -> None:

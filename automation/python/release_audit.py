@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -150,7 +151,14 @@ def validate_workflow_safety(root: Path) -> list[str]:
             continue
         for path in sorted(directory.rglob("*.vbs")):
             for token in WORKFLOW_FORBIDDEN_TOKENS:
-                if contains_token(path, token):
+                if token == ".Delete" and relative(path, root) == "engine/entrypoints/schedule_menu.vbs":
+                    # A single confirmed Windows Task Scheduler operation, not mailbox deletion.
+                    body = path.read_text(encoding="utf-8", errors="ignore")
+                    body = re.sub(r"(?im)^[ \t]*folder\.DeleteTask name, 0[ \t]*$", "", body, count=1)
+                    present = token.lower() in body.lower()
+                else:
+                    present = contains_token(path, token)
+                if present:
                     errors.append(f"{relative(path, root)} owns forbidden low-level token: {token}")
 
     for relative_path in ALTERNATE_ENTRYPOINT_FILES:

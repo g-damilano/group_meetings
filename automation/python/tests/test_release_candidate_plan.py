@@ -42,10 +42,10 @@ class ReleaseCandidatePlanTests(unittest.TestCase):
         self.assertFalse(plan["mutations_performed"])
         self.assertTrue(plan["scaffold_release_ready"])
         boundary = plan["repo_boundary"]
-        self.assertEqual(plan["repo_boundary_ready"], boundary["ready"])
+        self.assertEqual(plan["repo_boundary_ready"], boundary["findings_count"] == 0)
         self.assertTrue(plan["repo_boundary_advisory"])
         self.assertNotIn("repo_boundary_findings_present", plan["blockers"])
-        self.assertEqual("repo_boundary_findings_present" in plan["advisories"], not boundary["ready"])
+        self.assertEqual("repo_boundary_findings_present" in plan["advisories"], bool(boundary["findings_count"]))
         self.assertEqual(plan["release_manifest"]["legacy_paths_in_files"], 0)
 
     def test_plan_is_json_serializable_without_private_payloads(self) -> None:
