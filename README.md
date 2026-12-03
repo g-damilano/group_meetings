@@ -13,7 +13,7 @@ Windows Script Host with VBScript must already be enabled. No Python, administra
 <details>
 <summary><strong>Set up this PC and see what changed</strong></summary>
 
-Choose **U → 1**. Select an existing local parent folder. The wizard shows the new <code>Office Automation</code> folder it will create and asks you to confirm. It installs the launcher and both preview workflows, prepares fictional editable inputs, and runs both previews from the installed copy. It prints the installed location and saves <code>SETUP-RECEIPT.txt</code> there. It does not overwrite an existing installation or move data from another checkout.
+Choose **U → 1**. Select an existing local parent folder. The wizard shows the new <code>Office Automation</code> folder it will create and asks you to confirm. It installs the launcher and both preview workflows, prepares fictional editable inputs, and runs both previews from the installed copy. It prints the installed location and saves <code>SETUP-RECEIPT.txt</code> there. Setup puts the verified copy in the final folder only after both previews pass. It does not overwrite an existing installation or move data from another checkout.
 
 Choose **3** to initialise editable files in the current copy without installing a separate one. Meeting inputs are <code>my-inputs\rota.csv</code> and <code>my-inputs\recipients.csv</code>; induction inputs are under <code>my-inputs\induction\</code>. Keep CSV headers intact. Keep real data and previews local.
 
@@ -33,7 +33,7 @@ Choose **3** to initialise editable files in the current copy without installing
 <details>
 <summary><strong>Troubleshoot or use the command line</strong></summary>
 
-- **Nothing installed:** If you cancelled or chose a folder that already contains Office Automation, the wizard leaves it unchanged. If installation stopped partway through, keep the receipt or error and retry in a new empty parent location after resolving it.
+- **Nothing installed:** If you cancelled or chose a folder that already contains Office Automation, the wizard leaves it unchanged. If setup failed before installation, keep the receipt from the temporary folder, fix the reported problem, and retry the same location. An existing installation is never overwritten.
 - **Schedule not listed:** Use **S → V** and enter the full task path. Indirect wrapper actions and tasks you cannot read may not be listed.
 - **Direct setup:** Run <code>&amp; ".\Open Office Automation.cmd" setup</code> in PowerShell from the downloaded repository. From <code>automation\</code>, use <code>cscript.exe //NoLogo Scaffold.vbs help</code> for the full command list.
 - **Maintainers:** The maintained runtime is in <code>automation/</code>. [Source map](docs/MAINTAINERS.md) · [Validation runbook](automation/docs/VALIDATION_RUNBOOK.md). Use fictional inputs and fake Office objects.
