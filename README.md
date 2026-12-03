@@ -15,4 +15,4 @@ The menu needs Windows Script Host with VBScript enabled. It does not install pa
 
 </details>
 
-[Maintainer guide[Tests and validation](scaffold/docs/VALIDATION_RUNBOOK.md)
+[Tests and validation](scaffold/docs/VALIDATION_RUNBOOK.md)
