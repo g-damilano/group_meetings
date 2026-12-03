@@ -6,7 +6,7 @@
 
 Windows Script Host and VBScript must already be available. No administrator rights, network connection, Outlook account, Python, scheduled task or installation is needed for this pilot. If your organisation disables VBScript, use the saved preview and follow its IT policy.
 
-For another date, open a terminal in this folder:
+To see the commands, double-click **Open Commands.cmd**. It shows the built-in help and keeps the command prompt open in this folder. For another date, use:
 
 ```text
 cscript.exe //NoLogo Scaffold.vbs group-meetings --dry-run --preview --input my-inputs\rota.csv --directory my-inputs\recipients.csv --date YYYY-MM-DD
