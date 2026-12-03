@@ -1,5 +1,7 @@
 # Deployment and scheduling
 
+Start with the guided installer in [the main README](../README.md). This document keeps the detailed manual recovery procedure for operators who need it.
+
 The [maintained application](../README.md) previews Group Meetings and Induction emails without sending them. The live mailer and its institution-specific configuration are not part of current downloads. The [last layout containing the live mailer](https://github.com/g-damilano/group_meetings/tree/9a1e255c4a1248f4968fe76b4694ce4046dd73ba) remains recoverable. Git history does not replace a backup of local-only configuration, credentials or input files.
 
 If an existing scheduled installation is still in use, **leave its directory and task unchanged**. Do not update that directory to current `main`. Use a separate checkout or ZIP for the maintained preview. Nothing in the preview app replaces the live sender.

@@ -12,6 +12,7 @@ Const SC_ROUTER_EXIT_UNSAFE_BLOCKED = 3
 Const SC_ROUTER_EXIT_MISSING_INPUT = 4
 Const SC_ROUTER_EXIT_INTERNAL_ERROR = 5
 
+Dim SC_ROUTER_SETUP_LOADED
 Dim SC_ROUTER_SCHEDULE_LOADED
 Dim SC_ROUTER_FSO
 Set SC_ROUTER_FSO = CreateObject("Scripting.FileSystemObject")
@@ -140,6 +141,7 @@ Sub SC_RouterPrintHelp()
   WScript.Echo ""
   WScript.Echo "Usage:"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs interactive"
+  WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs setup"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs schedules"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs help"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs validate"
@@ -485,6 +487,20 @@ Sub SC_RouterRunSchedules()
   OS_ScheduleMenu
 End Sub
 
+Sub SC_RouterRunSetup()
+  Dim path, file, body
+  If IsEmpty(SC_ROUTER_SETUP_LOADED) Then
+    path = SC_ROUTER_FSO.BuildPath(SC_RouterRoot(), "engine\entrypoints\setup_wizard.vbs")
+    If Not SC_ROUTER_FSO.FileExists(path) Then SC_RouterQuitMissing "Setup module was not found."
+    Set file = SC_ROUTER_FSO.OpenTextFile(path, 1)
+    body = file.ReadAll
+    file.Close
+    ExecuteGlobal body
+    SC_ROUTER_SETUP_LOADED = True
+  End If
+  SU_Setup
+End Sub
+
 Sub SC_RouterMain()
   Dim parsed
   Set parsed = SC_RouterParseArgs()
@@ -508,6 +524,15 @@ Sub SC_RouterMain()
         WScript.Quit SC_ROUTER_EXIT_SUCCESS
       End If
       SC_RouterRunInteractive
+    Case "setup"
+      If SC_RouterHasOption(options, "help") Then
+        SC_RouterPrintHelp
+        WScript.Quit SC_ROUTER_EXIT_SUCCESS
+      End If
+      If options.Count <> 0 Then SC_RouterQuitInvalid "Setup requires interactive confirmation."
+      SC_RouterRunSetup
+      WScript.Quit SC_ROUTER_EXIT_SUCCESS
+
     Case "schedules"
       If SC_RouterHasOption(options, "help") Then
         SC_RouterPrintHelp
