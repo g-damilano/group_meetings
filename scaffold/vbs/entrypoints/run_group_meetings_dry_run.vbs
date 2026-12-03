@@ -117,6 +117,21 @@ Sub SC_GM_EP_PrintResult(result)
   WScript.Echo "skipped_count=" & CStr(result("skipped_count"))
 End Sub
 
+Sub SC_GM_EP_PrintPreview(result)
+  Dim msgKey, prepared, ordinal
+  WScript.Echo ""
+  WScript.Echo "Message preview (nothing was sent)"
+  ordinal = 0
+  For Each msgKey In result("dispatch_results").Keys
+    Set prepared = result("dispatch_results")(msgKey)
+    ordinal = ordinal + 1
+    WScript.Echo CStr(ordinal) & ". " & CStr(prepared("prepared_subject"))
+    WScript.Echo "   To: " & CStr(prepared("prepared_to"))
+    WScript.Echo "   Status: " & CStr(prepared("state"))
+  Next
+  If ordinal = 0 Then WScript.Echo "No message was planned. See the reason above."
+End Sub
+
 Sub SC_GM_EP_Main()
   Dim scaffoldRoot
   scaffoldRoot = SC_GM_EP_ScaffoldRoot()
@@ -170,6 +185,7 @@ Sub SC_GM_EP_Main()
   Dim result
   Set result = SC_GM_RunGroupMeetingsCsvDryRun(context, rotaPath, SC_GM_ParseDateText(targetDateText), defaults, directory, templateContext)
   SC_GM_EP_PrintResult result
+  If WScript.Arguments.Named.Exists("preview") Then SC_GM_EP_PrintPreview result
 
   If CStr(result("state")) = SC_STATE_FAILED_SAFE Then
     WScript.Quit 1

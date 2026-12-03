@@ -4,3 +4,4 @@ __pycache__/
 *.zip
 *.msg
 legacy/
+/my-inputs/
