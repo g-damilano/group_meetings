@@ -12,6 +12,7 @@ Const SC_ROUTER_EXIT_UNSAFE_BLOCKED = 3
 Const SC_ROUTER_EXIT_MISSING_INPUT = 4
 Const SC_ROUTER_EXIT_INTERNAL_ERROR = 5
 
+Dim SC_ROUTER_SCHEDULE_LOADED
 Dim SC_ROUTER_FSO
 Set SC_ROUTER_FSO = CreateObject("Scripting.FileSystemObject")
 Dim SC_ROUTER_SHELL
@@ -139,6 +140,7 @@ Sub SC_RouterPrintHelp()
   WScript.Echo ""
   WScript.Echo "Usage:"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs interactive"
+  WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs schedules"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs help"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs validate"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs group-meetings --dry-run --input <rota.csv> [--date <yyyy-mm-dd>] [--directory <recipients.csv>] [--preview]"
@@ -467,6 +469,22 @@ Sub SC_RouterRunInteractive()
   WScript.Quit SC_ROUTER_EXIT_SUCCESS
 End Sub
 
+Sub SC_RouterRunSchedules()
+  Dim menuPath, sourceFile, source
+  menuPath = SC_ROUTER_FSO.BuildPath(SC_RouterRoot(), "engine\entrypoints\schedule_menu.vbs")
+  If Not SC_ROUTER_FSO.FileExists(menuPath) Then SC_RouterQuitMissing "Schedule menu module was not found."
+  If Not IsEmpty(SC_ROUTER_SCHEDULE_LOADED) Then
+    OS_ScheduleMenu
+    Exit Sub
+  End If
+  Set sourceFile = SC_ROUTER_FSO.OpenTextFile(menuPath, 1)
+  source = sourceFile.ReadAll
+  sourceFile.Close
+  ExecuteGlobal source
+  SC_ROUTER_SCHEDULE_LOADED = True
+  OS_ScheduleMenu
+End Sub
+
 Sub SC_RouterMain()
   Dim parsed
   Set parsed = SC_RouterParseArgs()
@@ -490,6 +508,13 @@ Sub SC_RouterMain()
         WScript.Quit SC_ROUTER_EXIT_SUCCESS
       End If
       SC_RouterRunInteractive
+    Case "schedules"
+      If SC_RouterHasOption(options, "help") Then
+        SC_RouterPrintHelp
+        WScript.Quit SC_ROUTER_EXIT_SUCCESS
+      End If
+      SC_RouterRunSchedules
+      WScript.Quit SC_ROUTER_EXIT_SUCCESS
     Case "validate"
       SC_RouterRunValidate options
     Case "group-meetings", "group", "meetings"

@@ -120,6 +120,7 @@ Do
   WScript.Echo "3  Set up my editable input files"
   WScript.Echo "4  Preview my rota"
   WScript.Echo "5  Preview my induction inputs"
+  WScript.Echo "S  Manage existing Windows schedules"
   WScript.Echo "H  Show all supported commands"
   WScript.Echo "Q  Quit"
   answer = UCase(Ask("Choose an option: "))
@@ -129,9 +130,10 @@ Do
     Case "3": InitInputs
     Case "4": PreviewOwnMeeting
     Case "5": PreviewOwnInduction
+    Case "S": SC_RouterRunSchedules
     Case "H": RunRoute "help"
     Case "Q": Exit Do
-    Case Else: WScript.Echo "Choose 1 to 5, H, or Q."
+    Case Else: WScript.Echo "Choose 1 to 5, S, H, or Q."
   End Select
 Loop
 WScript.Echo "Session closed. No mail was sent."

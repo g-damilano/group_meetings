@@ -44,8 +44,11 @@ class LegacyIntakeAuditTests(unittest.TestCase):
         payload = json.loads(json.dumps(result))
         self.assertEqual(payload["schema"], legacy_intake_audit.SCHEMA)
         self.assertEqual(payload["scaffold_root"], "automation")
-        self.assertEqual(payload["source_present_count"], 0)
-        self.assertEqual(len(payload["sources_in_historical_snapshot_only"]), payload["entries_count"])
+        # Both the application checkout and the exported preview package are supported.
+        entries = payload["entries"]
+        missing = [item["legacy_path"] for item in entries if not (REPO_ROOT / item["legacy_path"]).exists()]
+        self.assertEqual(payload["source_present_count"], len(entries) - len(missing))
+        self.assertEqual(payload["sources_in_historical_snapshot_only"], missing)
 
     def test_private_source_signal_is_reported_without_blocking_scaffold_target(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

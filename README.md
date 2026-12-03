@@ -6,6 +6,7 @@ Preview proposed meeting emails from a rota, or onboarding emails from a recipie
 | --- | --- |
 | **See a result now** | [Read the sample rota and its six proposed messages](automation/examples/group-meetings-preview.md). No installation or commands. |
 | **Try it or use my own data** | [Start Here](automation/START-HERE.md). In your downloaded or cloned copy of this repository, double-click **Open Office Automation.cmd**. One menu handles both workflows. |
+| **Manage a recurring Group Meetings job** | Choose **S** in the menu. [Windows schedule guide](deployment/README.md#manage-the-recurring-group-meetings-job). |
 | **Find a command or understand a component** | [Function index](docs/FUNCTION_INDEX.md). Browse by task, not by script name. |
 
 <details>

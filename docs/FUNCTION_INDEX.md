@@ -13,6 +13,10 @@ Most people only need [Start Here](../automation/START-HERE.md). Use this page w
 | Preview your onboarding sequence | **5** | [Recipient and template inputs](../automation/workflows/induction/README.md) |
 | See command syntax | **H** in the menu, or **Open Commands.cmd** | [Command reference below](#command-reference) |
 
+## Manage a recurring Group Meetings job
+
+Choose **S** for existing Windows schedules. [Schedule guide](../deployment/README.md#manage-the-recurring-group-meetings-job) explains what is checked and which actions require confirmation.
+
 ## Maintain or troubleshoot
 
 | Need | Go to |
@@ -30,6 +34,7 @@ From `automation/`. The interactive menu already handles the common cases.
 | Action | Command after `cscript.exe //NoLogo Scaffold.vbs` |
 | --- | --- |
 | Open the interactive menu | `interactive` |
+| Manage existing Windows schedules | `schedules` |
 | Read help | `help` |
 | Preview meetings | `group-meetings --dry-run --preview --input <rota.csv> --directory <recipients.csv> [--date YYYY-MM-DD]` |
 | Preview induction | `induction --dry-run --recipients <recipients.csv> --templates <manifest.csv>` |
