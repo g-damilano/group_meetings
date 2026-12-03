@@ -58,21 +58,14 @@ Sub SU_CopyTree(source, dest)
   Next
 End Sub
 
-Sub SU_WritePreview(source, dest)
-  Dim p, receipt, logPath, scriptHost, child, outCode, line, checks
-  SC_ROUTER_FSO.CreateFolder dest
+Sub SU_WritePreview(source, dest, receipt)
+  Dim p, scriptHost, child, outCode, line, checks
   For Each p In Array(".gitignore", "LICENSE", "README.md", "START-HERE.md", "Scaffold.vbs", "Open Office Automation.cmd", "Open Commands.cmd", "RunGroupMeetings.vbs", "RunInductionMailer.vbs", "OutlookWatchdog.vbs", "ValidateWorkflow.vbs", "Preview My Rota.cmd", "Start Group Meetings.cmd")
     SC_ROUTER_FSO.CopyFile SC_ROUTER_FSO.BuildPath(source, p), SC_ROUTER_FSO.BuildPath(dest, p), False
   Next
   For Each p In Array("engine", "workflows", "examples", "contracts", "fixtures", "migration", "tests", "python", "docs")
     SU_CopyTree SC_ROUTER_FSO.BuildPath(source, p), SC_ROUTER_FSO.BuildPath(dest, p)
   Next
-  logPath = SC_ROUTER_FSO.BuildPath(dest, "SETUP-RECEIPT.txt")
-  Set receipt = SC_ROUTER_FSO.CreateTextFile(logPath, False, True)
-  receipt.WriteLine "Office Automation guided setup | " & Now
-  receipt.WriteLine "Mode: offline preview"
-  receipt.WriteLine "Installed in: " & dest
-  receipt.WriteLine "No Outlook login, scheduled job, or send was requested."
   scriptHost = SC_ROUTER_FSO.BuildPath(SC_ROUTER_FSO.GetParentFolderName(WScript.FullName), "cscript.exe")
   Set child = SC_ROUTER_SHELL.Exec(SC_RouterQuoteArg(scriptHost) & " //NoLogo " & SC_RouterQuoteArg(SC_ROUTER_FSO.BuildPath(dest, "Scaffold.vbs")) & " interactive")
   child.StdIn.WriteLine "3"
@@ -97,13 +90,41 @@ Sub SU_WritePreview(source, dest)
   outCode = child.ExitCode
   receipt.WriteLine "Input setup and offline checks exit code: " & outCode
   receipt.WriteLine "Verified offline test routes: " & checks
-  If outCode = 0 And checks = 2 Then receipt.WriteLine "Next: double-click Open Office Automation.cmd in this folder."
-  receipt.Close
   If outCode <> 0 Or checks <> 2 Then Err.Raise 5, "setup", "Starter input or preview verification failed. See SETUP-RECEIPT.txt."
 End Sub
 
+' Keep partial attempts separate until the package passes both previews.
+Sub SU_StagePreview(source, stageFolder, dest)
+  Dim stage, receipt, logPath, n, why
+  stage = stageFolder.Path
+  logPath = SC_ROUTER_FSO.BuildPath(stage, "SETUP-RECEIPT.txt")
+  Set receipt = SC_ROUTER_FSO.CreateTextFile(logPath, False, True)
+  receipt.WriteLine "Office Automation guided setup | " & Now
+  receipt.WriteLine "Mode: offline preview"
+  receipt.WriteLine "Install target: " & dest
+  receipt.WriteLine "No Outlook login, scheduled job, or send was requested."
+  On Error Resume Next
+  SU_WritePreview source, stage, receipt
+  n = Err.Number
+  why = Err.Description
+  On Error GoTo 0
+  If n <> 0 Then
+    receipt.WriteLine "Failed: " & why
+    receipt.Close
+    Err.Raise n, "setup", why
+  End If
+  receipt.WriteLine "Both offline previews passed. Open the launcher from the install target after setup succeeds."
+  receipt.Close
+  If SC_ROUTER_FSO.FolderExists(dest) Or SC_ROUTER_FSO.FileExists(dest) Then
+    Err.Raise 58, "setup", "The final destination now exists; nothing there was changed."
+  End If
+  ' Rename within the chosen parent. Unlike copying into an existing folder, this
+  ' fails on a same-name collision and cannot combine two installations.
+  stageFolder.Name = SC_ROUTER_FSO.GetFileName(dest)
+End Sub
+
 Sub SU_Preview()
-  Dim source, parent, dest, response, errText, number
+  Dim source, parent, dest, response, errText, number, stage, stageFolder
   source = SC_RouterRoot()
   parent = SU_Path(SU_Input("Existing local parent folder for Office Automation (Enter cancels): "))
   If Len(parent) = 0 Then
@@ -127,14 +148,17 @@ Sub SU_Preview()
     WScript.Echo "Cancelled. Nothing changed."
     Exit Sub
   End If
+  stage = SC_ROUTER_FSO.BuildPath(parent, ".Office-Automation-setup-" & SC_ROUTER_FSO.GetTempName)
   On Error Resume Next
-  SU_WritePreview source, dest
+  Set stageFolder = SC_ROUTER_FSO.CreateFolder(stage)
+  If Err.Number = 0 Then SU_StagePreview source, stageFolder, dest
   number = Err.Number
   errText = Err.Description
   On Error GoTo 0
   If number <> 0 Then
     WScript.Echo "Setup did not finish: " & errText
-    WScript.Echo "The target may contain partial files. No existing files were replaced: " & dest
+    WScript.Echo "No existing files were replaced. If the target is still free, retry in the same parent after fixing the error."
+    If IsObject(stageFolder) Then WScript.Echo "Attempt details: " & SC_ROUTER_FSO.BuildPath(stage, "SETUP-RECEIPT.txt")
   Else
     WScript.Echo "Installed: " & dest
     WScript.Echo "Editable starter files: " & SC_ROUTER_FSO.BuildPath(dest, "my-inputs")
