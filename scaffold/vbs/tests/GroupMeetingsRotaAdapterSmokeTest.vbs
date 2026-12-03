@@ -19,9 +19,9 @@ End Sub
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\core\bootstrap.vbs")
 SC_LoadCoreModules
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\workflow_helpers.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_workflow.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_message_plan.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_rota_adapter.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_workflow.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_message_plan.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_rota_adapter.vbs")
 
 Dim failures
 failures = 0
@@ -118,7 +118,7 @@ AssertTrue missingDatePlan("messages").Count = 0, "Missing target date does not 
 AssertTrue missingDatePlan("skips").Count = 1, "Missing target date records skip reason"
 
 Dim adapterPath
-adapterPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_rota_adapter.vbs")
+adapterPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_rota_adapter.vbs")
 AssertTrue Not FileContains(adapterPath, "CreateObject(""Excel.Application"")"), "Rota adapter owns no Excel application creation"
 AssertTrue Not FileContains(adapterPath, "CreateObject(""Outlook.Application"")"), "Rota adapter owns no Outlook application creation"
 AssertTrue Not FileContains(adapterPath, "GetDefaultFolder"), "Rota adapter owns no Outlook folder access"

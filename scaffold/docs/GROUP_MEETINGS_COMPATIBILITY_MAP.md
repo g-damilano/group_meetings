@@ -22,7 +22,7 @@ The frozen script contains these workflow decisions:
 
 ## Scaffold Message Plan
 
-The scaffold adapter in `vbs/workflows/group_meetings_message_plan.vbs` uses anonymised message types:
+The scaffold adapter in `vbs/workflows/group_meetings/group_meetings_message_plan.vbs` uses anonymised message types:
 
 - `REGULAR`
 - `LITERATURE-REMINDER`

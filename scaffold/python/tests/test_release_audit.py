@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -79,6 +80,24 @@ class ReleaseAuditTests(unittest.TestCase):
 
     def test_workflow_safety_scan_passes(self) -> None:
         self.assertEqual(release_audit.validate_workflow_safety(ROOT), [])
+
+    def test_safety_scan_covers_nested_workflow_modules(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            target = root / "vbs/workflows/group_meetings/fixture.vbs"
+            target.parent.mkdir(parents=True)
+            target.write_text("' Deliberately disallowed marker for audit test: .Send", encoding="utf-8")
+            errors = release_audit.validate_workflow_safety(root)
+            self.assertTrue(any("vbs/workflows/group_meetings/fixture.vbs" in error for error in errors))
+
+    def test_isolation_scan_covers_nested_workflow_modules(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            target = root / "vbs/workflows/induction/fixture.vbs"
+            target.parent.mkdir(parents=True)
+            target.write_text("' Deliberately disallowed marker: legacy/repo_snapshot", encoding="utf-8")
+            errors = release_audit.validate_legacy_mirror_runtime_isolation(root)
+            self.assertTrue(any("vbs/workflows/induction/fixture.vbs" in error for error in errors))
 
     def test_runtime_paths_do_not_reference_legacy_mirror(self) -> None:
         self.assertEqual(release_audit.validate_legacy_mirror_runtime_isolation(ROOT), [])

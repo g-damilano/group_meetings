@@ -19,10 +19,10 @@ End Sub
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\core\bootstrap.vbs")
 SC_LoadCoreModules
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\workflow_helpers.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_workflow.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_input_adapter.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_message_plan.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_runner.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_workflow.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_input_adapter.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_message_plan.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_runner.vbs")
 
 Dim failures
 failures = 0
@@ -210,11 +210,11 @@ AssertTrue CBool(blockedRun("action_required")), "Blocked induction runner flags
 AssertTrue blockedRun("planned_count") = 0, "Blocked induction runner does not plan messages"
 
 Dim adapterPath
-adapterPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_input_adapter.vbs")
+adapterPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_input_adapter.vbs")
 Dim plannerPath
-plannerPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_message_plan.vbs")
+plannerPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_message_plan.vbs")
 Dim runnerPath
-runnerPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_runner.vbs")
+runnerPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_runner.vbs")
 AssertTrue Not FileContains(adapterPath, "CreateObject(""Outlook.Application"")"), "Induction adapter owns no Outlook application creation"
 AssertTrue Not FileContains(plannerPath, "CreateObject(""Outlook.Application"")"), "Induction planner owns no Outlook application creation"
 AssertTrue Not FileContains(runnerPath, "CreateObject(""Outlook.Application"")"), "Induction runner owns no Outlook application creation"

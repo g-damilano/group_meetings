@@ -19,8 +19,8 @@ End Sub
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\core\bootstrap.vbs")
 SC_LoadCoreModules
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\workflow_helpers.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_workflow.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_workflow.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_workflow.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_workflow.vbs")
 
 Dim failures
 failures = 0
@@ -110,9 +110,9 @@ AssertTrue inductionResult("prepared_subject") = "Welcome New Starter", "Inducti
 AssertTrue Not CBool(inductionResult("created_new_mail")), "Induction workflow dry-run creates no Outlook mail"
 
 Dim groupPath
-groupPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_workflow.vbs")
+groupPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_workflow.vbs")
 Dim inductionPath
-inductionPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_workflow.vbs")
+inductionPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_workflow.vbs")
 AssertTrue Not FileContains(groupPath, "CreateObject(""Outlook.Application"")"), "Group workflow owns no Outlook application creation"
 AssertTrue Not FileContains(groupPath, "GetDefaultFolder"), "Group workflow owns no Outlook folder access"
 AssertTrue Not FileContains(groupPath, ".Send"), "Group workflow owns no Outlook send call"

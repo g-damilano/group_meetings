@@ -14,6 +14,12 @@ material, or repository control material unless a specific run explicitly says
 otherwise. The `legacy/` folder, when present, is a quarantined private mirror
 for reference only and is not a runtime source.
 
+## Choose a component
+
+- [Group Meetings](vbs/workflows/group_meetings/README.md): plan communications from a rota.
+- [Induction Mailer](vbs/workflows/induction/README.md): plan onboarding messages from templates and recipients.
+- [Shared Office engine](vbs/core/README.md): shared mail preparation, contracts and diagnostics.
+
 ## What This Scaffold Does
 
 The scaffold turns recurring Office communication tasks into safe, repeatable

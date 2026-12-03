@@ -25,10 +25,10 @@ Sub SC_IM_EP_LoadModules(scaffoldRoot)
   SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\core\bootstrap.vbs")
   SC_LoadCoreModules
   SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\workflow_helpers.vbs")
-  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_workflow.vbs")
-  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_input_adapter.vbs")
-  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_message_plan.vbs")
-  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction_mailer_runner.vbs")
+  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_workflow.vbs")
+  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_input_adapter.vbs")
+  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_message_plan.vbs")
+  SC_IM_EP_LoadTextModule SC_IM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\induction\induction_mailer_runner.vbs")
 End Sub
 
 Function SC_IM_EP_ArgValue(argName, defaultValue)

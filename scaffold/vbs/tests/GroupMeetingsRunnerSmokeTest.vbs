@@ -19,10 +19,10 @@ End Sub
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\core\bootstrap.vbs")
 SC_LoadCoreModules
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\workflow_helpers.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_workflow.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_message_plan.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_rota_adapter.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_runner.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_workflow.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_message_plan.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_rota_adapter.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_runner.vbs")
 
 Dim failures
 failures = 0
@@ -126,7 +126,7 @@ AssertTrue liveBlockedRun("planned_count") = 0, "Blocked live context does not p
 AssertTrue liveBlockedRun("row_count") = 0, "Blocked live context does not read rota"
 
 Dim runnerPath
-runnerPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_runner.vbs")
+runnerPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_runner.vbs")
 AssertTrue Not FileContains(runnerPath, "CreateObject(""Excel.Application"")"), "Runner owns no Excel application creation"
 AssertTrue Not FileContains(runnerPath, "CreateObject(""Outlook.Application"")"), "Runner owns no Outlook application creation"
 AssertTrue Not FileContains(runnerPath, "GetDefaultFolder"), "Runner owns no Outlook folder access"
