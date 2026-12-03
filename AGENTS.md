@@ -1,5 +1,5 @@
-# Where to start
+# Development entry point
 
-Read [the repository guide](README.md) and select Group Meetings, Induction, or the shared engine. The reusable work is under `scaffold/`; follow its [validation runbook](scaffold/docs/VALIDATION_RUNBOOK.md) and use fictional fixtures. Run scaffold commands only in dry-run or report-only mode for development checks.
+Read the [repository README](README.md) and [maintainer guide](docs/MAINTAINERS.md). Use `automation/` as the runtime and validation root. Follow the [validation runbook](automation/docs/VALIDATION_RUNBOOK.md) and use only fictional fixtures or fake Office objects.
 
-Keep original production script paths intact unless a migration is explicitly authorised and tested. Do not send messages, touch a live mailbox, change scheduled tasks, or publish local institutional inputs as part of development or validation. Windows Script Host is required for the VBScript smoke suite; distinguish static checks from a Windows execution.
+The [existing installations guide](deployment/README.md) marks the previous live system as historical. Do not change a live deployment, Outlook mailbox, scheduler, or permissions while working on this repository. Do not commit local institutional assets, logs or secrets.
