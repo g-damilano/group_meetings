@@ -33,7 +33,7 @@ End Function
 Function IsReleaseExcludedPath(path)
   Dim rel
   rel = LCase(RelativePath(path))
-  IsReleaseExcludedPath = (rel = "legacy" Or Left(rel, 7) = "legacy/")
+  IsReleaseExcludedPath = (rel = "legacy" Or Left(rel, 7) = "legacy/" Or rel = "my-inputs" Or Left(rel, 10) = "my-inputs/")
 End Function
 
 Function FileText(path)

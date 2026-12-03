@@ -46,7 +46,7 @@ End Function
 
 Function SC_RouterIsFlag(name)
   Select Case LCase(CStr(name))
-    Case "help", "dry-run", "report-only", "strict-repo-boundary"
+    Case "help", "dry-run", "report-only", "strict-repo-boundary", "preview"
       SC_RouterIsFlag = True
     Case Else
       SC_RouterIsFlag = False
@@ -140,9 +140,10 @@ Sub SC_RouterPrintHelp()
   WScript.Echo "Usage:"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs help"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs validate"
-  WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs group-meetings --dry-run --input <rota.csv> [--date <yyyy-mm-dd>] [--directory <recipients.csv>]"
+  WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs group-meetings --dry-run --input <rota.csv> [--date <yyyy-mm-dd>] [--directory <recipients.csv>] [--preview]"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs induction --dry-run --recipients <recipients.csv> [--templates <manifest.csv>]"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs watchdog --report-only"
+  WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs interactive"
   WScript.Echo "  cscript.exe //NoLogo Scaffold.vbs release-check [--strict-repo-boundary]"
   WScript.Echo ""
   WScript.Echo "Safety defaults:"
@@ -369,6 +370,7 @@ Sub SC_RouterRunGroupMeetings(options)
   If Len(Trim(CStr(SC_RouterOptionValue(options, "log", "")))) > 0 Then argsText = argsText & " /log:" & SC_RouterQuoteArg(SC_RouterOptionValue(options, "log", ""))
 
   Dim exitCode
+  If SC_RouterHasOption(options, "preview") Then argsText = argsText & " /preview"
   exitCode = SC_RouterRunScript("vbs\entrypoints\run_group_meetings_dry_run.vbs", argsText, "group-meetings")
   WScript.Quit SC_RouterNormalizeChildExit(exitCode)
 End Sub
@@ -454,6 +456,17 @@ Sub SC_RouterRunReleaseCheck(options)
   WScript.Quit SC_ROUTER_EXIT_SUCCESS
 End Sub
 
+Sub SC_RouterRunInteractive()
+  Dim menuPath, sourceFile, source
+  menuPath = SC_ROUTER_FSO.BuildPath(SC_RouterRoot(), "vbs\entrypoints\interactive_menu.vbs")
+  If Not SC_ROUTER_FSO.FileExists(menuPath) Then SC_RouterQuitMissing "Interactive menu module was not found."
+  Set sourceFile = SC_ROUTER_FSO.OpenTextFile(menuPath, 1)
+  source = sourceFile.ReadAll
+  sourceFile.Close
+  ExecuteGlobal source & vbCrLf & "SC_MenuMain"
+  WScript.Quit SC_ROUTER_EXIT_SUCCESS
+End Sub
+
 Sub SC_RouterMain()
   Dim parsed
   Set parsed = SC_RouterParseArgs()
@@ -471,6 +484,12 @@ Sub SC_RouterMain()
     Case "help"
       SC_RouterPrintHelp
       WScript.Quit SC_ROUTER_EXIT_SUCCESS
+    Case "interactive"
+      If SC_RouterHasOption(options, "help") Then
+        SC_RouterPrintHelp
+        WScript.Quit SC_ROUTER_EXIT_SUCCESS
+      End If
+      SC_RouterRunInteractive
     Case "validate"
       SC_RouterRunValidate options
     Case "group-meetings", "group", "meetings"
