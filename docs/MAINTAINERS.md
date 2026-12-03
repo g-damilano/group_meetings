@@ -12,4 +12,4 @@ Start at [the project front page](../README.md) and use the [runtime runbook](..
 
 Dry-run and report-only are admission boundaries, not suggestions. Keep recipient data synthetic. Do not put private workbook paths, rosters, exports, credentials or production artefacts into examples or commits. A change to the folder tree also changes the module paths in the loaders, validation suite and release checks.
 
-Target `automation/` for preview contributions. Legacy live files and prior `scaffold/` entrypoints are retained for existing installations, not as sources for the preview export.
+Target `automation/` for preview contributions. The historical live mailer is not part of the current tree or preview export; see the [deployment guide](../deployment/README.md).
