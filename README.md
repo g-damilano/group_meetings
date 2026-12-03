@@ -4,15 +4,17 @@ Preview proposed meeting emails from a rota, or onboarding emails from a recipie
 
 | I want to… | Start here |
 | --- | --- |
-| **See a result now** | [Read the sample rota and its six proposed messages](scaffold/examples/group-meetings-preview.md). No installation or commands. |
-| **Try it or use my own data** | [Start Here](scaffold/START-HERE.md). Download or clone this repository and double-click **Open Office Automation.cmd**. One menu handles both workflows. |
+| **See a result now** | [Read the sample rota and its six proposed messages](automation/examples/group-meetings-preview.md). No installation or commands. |
+| **Try it or use my own data** | [Start Here](automation/START-HERE.md). In your downloaded or cloned copy of this repository, double-click **Open Office Automation.cmd**. One menu handles both workflows. |
 | **Find a command or understand a component** | [Function index](docs/FUNCTION_INDEX.md). Browse by task, not by script name. |
 
 <details>
 <summary>Requirements and limits</summary>
 
-The menu needs Windows Script Host with VBScript enabled. It does not install packages, require administrator access, or change device settings. It produces offline previews, not Outlook drafts or scheduled sends. For an existing production mailer, read [Existing Windows installations](docs/EXISTING_INSTALLATIONS.md) before moving or updating it.
+The menu needs Windows Script Host with VBScript enabled. It does not install packages, require administrator access, or change device settings. It produces offline previews, not Outlook drafts or scheduled sends. For an existing production mailer, read [Existing Windows installations](deployment/README.md) before moving or updating it.
 
 </details>
 
-[Tests and validation](scaffold/docs/VALIDATION_RUNBOOK.md)
+[Maintainer guide](docs/MAINTAINERS.md) · [Tests and validation](automation/docs/VALIDATION_RUNBOOK.md)
+
+The maintained preview software lives in `automation/`. The previous `scaffold/` and live mailer paths are retained for existing users; see the [deployment notes](deployment/README.md).
