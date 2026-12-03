@@ -25,10 +25,10 @@ Sub SC_GM_EP_LoadModules(scaffoldRoot)
   SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\core\bootstrap.vbs")
   SC_LoadCoreModules
   SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\workflow_helpers.vbs")
-  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_workflow.vbs")
-  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_message_plan.vbs")
-  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_rota_adapter.vbs")
-  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_runner.vbs")
+  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_workflow.vbs")
+  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_message_plan.vbs")
+  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_rota_adapter.vbs")
+  SC_GM_EP_LoadTextModule SC_GM_EP_FSO.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_runner.vbs")
 End Sub
 
 Function SC_GM_EP_ArgValue(argName, defaultValue)

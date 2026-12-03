@@ -3,3 +3,17 @@ InductionMailer.log
 Induction/mail_util.log
 diagnostics_results/
 /outputs
+
+# Local runtime and packaging outputs; retain actual source and fixtures.
+*.log
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+~$*
+/scaffold.zip
+/templates.zip
+/InductionMailer.zip
+/induction_mailer_py*.zip

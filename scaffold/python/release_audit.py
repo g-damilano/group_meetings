@@ -148,7 +148,7 @@ def validate_workflow_safety(root: Path) -> list[str]:
         if not directory.exists():
             errors.append(f"missing safety scan directory: {relative_dir}")
             continue
-        for path in sorted(directory.glob("*.vbs")):
+        for path in sorted(directory.rglob("*.vbs")):
             for token in WORKFLOW_FORBIDDEN_TOKENS:
                 if contains_token(path, token):
                     errors.append(f"{relative(path, root)} owns forbidden low-level token: {token}")
@@ -200,7 +200,7 @@ def validate_legacy_mirror_runtime_isolation(root: Path) -> list[str]:
         if target.is_file():
             paths = [target]
         elif target.is_dir():
-            paths = sorted(target.glob("*.vbs"))
+            paths = sorted(target.rglob("*.vbs"))
         else:
             continue
 

@@ -19,8 +19,8 @@ End Sub
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\core\bootstrap.vbs")
 SC_LoadCoreModules
 LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\workflow_helpers.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_workflow.vbs")
-LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_message_plan.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_workflow.vbs")
+LoadTextModule fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_message_plan.vbs")
 
 Dim failures
 failures = 0
@@ -119,7 +119,7 @@ AssertTrue alternatePlan("messages").Count = 5, "Alternate configured meeting om
 AssertTrue alternatePlan("skips").Count = 1, "Alternate configured meeting records same-day skip"
 
 Dim planPath
-planPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings_message_plan.vbs")
+planPath = fso.BuildPath(scaffoldRoot, "vbs\workflows\group_meetings\group_meetings_message_plan.vbs")
 AssertTrue Not FileContains(planPath, "CreateObject(""Outlook.Application"")"), "Message plan owns no Outlook application creation"
 AssertTrue Not FileContains(planPath, "GetDefaultFolder"), "Message plan owns no Outlook folder access"
 AssertTrue Not FileContains(planPath, ".Send"), "Message plan owns no Outlook send call"

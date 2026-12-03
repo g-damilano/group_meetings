@@ -57,13 +57,13 @@ contracts through the core facade. Stage 2 moves group-meeting planning onto fix
 Stage 3 moves the induction mailer onto template-manifest and recipient-manifest adapters while keeping
 Outlook COM behaviour in the core layer.
 
-- `vbs/workflows/group_meetings_workflow.vbs`: recurring meeting communication request helpers.
-- `vbs/workflows/induction_mailer_workflow.vbs`: induction/broadcast message request helpers.
-- `vbs/workflows/induction_mailer_input_adapter.vbs`: Stage 3 induction template and recipient
+- `vbs/workflows/group_meetings/group_meetings_workflow.vbs`: recurring meeting communication request helpers.
+- `vbs/workflows/induction/induction_mailer_workflow.vbs`: induction/broadcast message request helpers.
+- `vbs/workflows/induction/induction_mailer_input_adapter.vbs`: Stage 3 induction template and recipient
   manifest loader.
-- `vbs/workflows/induction_mailer_message_plan.vbs`: Stage 3 induction broadcast/personal
+- `vbs/workflows/induction/induction_mailer_message_plan.vbs`: Stage 3 induction broadcast/personal
   `MessageSpec` and `DeliveryPolicy` planner.
-- `vbs/workflows/induction_mailer_runner.vbs`: Stage 3 dry-run runner that delegates composition to
+- `vbs/workflows/induction/induction_mailer_runner.vbs`: Stage 3 dry-run runner that delegates composition to
   the core workflow facade.
 - `vbs/workflows/workflow_helpers.vbs`: shared request-shaping helpers for workflow modules.
 
